@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>만능 생활 계산기 - 만나이, 출산예정일, 띠별운세, 공휴일, 디데이 계산</title>
+    <meta name="description" content="일상생활에 필요한 다양한 계산기 도구 - 만나이 계산기, 출산예정일, 띠별운세, 공휴일 계산, 디데이 계산 등">
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>만능 생활 계산기</h1>
+            <p>생활에 도움되는 싹싹김치 만능 계산기</p>
+        </div>
+    </header>
+
+    <nav class="nav-menu">
+        <div class="container">
+            <!-- 모바일 메뉴 버튼 -->
+            <button class="mobile-menu-toggle" onclick="toggleMobileMenu()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <!-- 메뉴 카테고리 -->
+            <div class="menu-categories">
+                <div class="category-item">
+                    <button class="category-btn" onclick="toggleCategory('basic')">
+                        기본 계산 <span class="arrow">▼</span>
+                    </button>
+                    <div class="category-submenu" id="basic-submenu">
+                        <a href="#basic-calculator" onclick="showCalculator('basic')">일반 계산기</a>
+                        <a href="#time-calculator" onclick="showCalculator('time')">시간 계산기</a>
+                    </div>
+                </div>
+
+                <div class="category-item">
+                    <button class="category-btn" onclick="toggleCategory('age')">
+                        나이/생년월일 <span class="arrow">▼</span>
+                    </button>
+                    <div class="category-submenu" id="age-submenu">
+                        <a href="#age-calculator" onclick="showCalculator('age')">만나이 계산기</a>
+                        <a href="#pet-age-calculator" onclick="showCalculator('pet')">반려동물 나이</a>
+                    </div>
+                </div>
+
+                <div class="category-item">
+                    <button class="category-btn" onclick="toggleCategory('finance')">
+                        금융/세금 <span class="arrow">▼</span>
+                    </button>
+                    <div class="category-submenu" id="finance-submenu">
+                        <a href="#stock-calculator" onclick="showCalculator('stock')">주식 수익률</a>
+                        <a href="#compound-calculator" onclick="showCalculator('compound')">복리 계산기</a>
+                        <a href="#hourly-rate-calculator" onclick="showCalculator('hourlyrate')">시급 계산기</a>
+                        <a href="#interest-calculator" onclick="showCalculator('interest')">이자 계산기</a>
+                        <a href="#tax-calculator" onclick="showCalculator('tax')">3.3% 소득세</a>
+                        <a href="#capital-gains-tax" onclick="showCalculator('capitalgains')">양도소득세</a>
+                        <a href="#severance-calculator" onclick="showCalculator('severance')">퇴직금 계산</a>
+                        <a href="#salary-calculator" onclick="showCalculator('salary')">연봉실수령액</a>
+                        <a href="#insurance-calculator" onclick="showCalculator('insurance')">4대보험</a>
+                    </div>
+                </div>
+
+                <div class="category-item">
+                    <button class="category-btn" onclick="toggleCategory('lifestyle')">
+                        일정/레저 <span class="arrow">▼</span>
+                    </button>
+                    <div class="category-submenu" id="lifestyle-submenu">
+                        <a href="#pregnancy-calculator" onclick="showCalculator('pregnancy')">출산예정일</a>
+                        <a href="#dday-calculator" onclick="showCalculator('dday')">디데이 계산</a>
+                        <a href="#military-calculator" onclick="showCalculator('military')">군대 디데이</a>
+                        <a href="#holiday-calculator" onclick="showCalculator('holiday')">공휴일 계산</a>
+                        <a href="#golf-calculator" onclick="showCalculator('golf')">골프 내기</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container">
+        <!-- 일반 계산기 -->
+        <section id="basic-calculator" class="calculator-section active">
+            <h2>일반 계산기</h2>
+            <div class="calculator-box">
+                <div class="calculator-display">
+                    <input type="text" id="calc-display" readonly value="0">
+                </div>
+                <div class="calculator-buttons">
+                    <button onclick="clearCalculator()" class="btn-calc btn-clear">C</button>
+                    <button onclick="clearEntry()" class="btn-calc btn-clear">CE</button>
+                    <button onclick="deleteLast()" class="btn-calc btn-operator">⌫</button>
+                    <button onclick="appendOperator('/')" class="btn-calc btn-operator">÷</button>
+                    
+                    <button onclick="appendNumber('7')" class="btn-calc">7</button>
+                    <button onclick="appendNumber('8')" class="btn-calc">8</button>
+                    <button onclick="appendNumber('9')" class="btn-calc">9</button>
+                    <button onclick="appendOperator('*')" class="btn-calc btn-operator">×</button>
+                    
+                    <button onclick="appendNumber('4')" class="btn-calc">4</button>
+                    <button onclick="appendNumber('5')" class="btn-calc">5</button>
+                    <button onclick="appendNumber('6')" class="btn-calc">6</button>
+                    <button onclick="appendOperator('-')" class="btn-calc btn-operator">−</button>
+                    
+                    <button onclick="appendNumber('1')" class="btn-calc">1</button>
+                    <button onclick="appendNumber('2')" class="btn-calc">2</button>
+                    <button onclick="appendNumber('3')" class="btn-calc">3</button>
+                    <button onclick="appendOperator('+')" class="btn-calc btn-operator">+</button>
+                    
+                    <button onclick="appendNumber('0')" class="btn-calc btn-zero">0</button>
+                    <button onclick="appendNumber('.')" class="btn-calc">.</button>
+                    <button onclick="calculateResult()" class="btn-calc btn-equals">=</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 만나이 계산기 -->
+        <section id="age-calculator" class="calculator-section">
+            <h2>만나이 계산기</h2>
+            <div class="calculator-box">
+                <div class="input-group">
+                    <label for="birth-year">생년월일</label>
+                    <div class="date-inputs">
+                        <select id="birth-year">
+                            <option value="">년도</option>
+                        </select>
+                        <select id="birth-month">
+                            <option value="">월</option>
+                        </select>
+                        <select id="birth-day">
+                            <option value="">일</option>
+                        </select>
+                    </div>
+                    <div class="calendar-type">
+                        <label><input type="radio" name="calendar" value="solar" checked> 양력</label>
+                    </div>
+                </div>
+                <button onclick="calculateAge()" class="btn-calculate">계산하기</button>
+                <div id="age-result" class="result-box"></div>
+            </div>
+        </section>
+
+        <!-- 시간 계산기 -->
+        <section id="time-calculator" class="calculator-section">
+            <h2>시간 계산기</h2>
+            <div class="calculator-box">
+                <div class="input-group">
+                    <label>시간 입력</label>
+                    <div class="time-inputs">
+                        <input type="number" id="hours" placeholder="시" min="0" max="23">
+                        <span>시</span>
+                        <input type="number" id="minutes" placeholder="분" min="0" max="59">
+                        <span>분</span>
+                        <input type="number" id="seconds" placeholder="초" min="0" max="59">
+                        <span>초</span>
+                    </div>
+                </div>
+                <button onclick="calculateTime()" class="btn-calculate">변환하기</button>
+                <div id="time-result" class="result-box"></div>
+            </div>
+        </section>
+
+        <!-- 반려동물 나이 계산기 -->
+        <section id="pet-age-calculator" class="calculator-section">
+            <h2>반려동물 나이 계산기</h2>
+            <div class="calculator-box">
+                <div class="input-group">
+                    <label for="pet-type">반려동물 종류</label>
+                    <select id="pet-type">
+                        <option value="">반려동물을 선택하세요</option>
+                        <option value="dog">🐕 강아지</option>
+                        <option value="cat">🐱 고양이</option>
+                        <option value="rabbit">🐰 토끼</option>
+                        <option value="hamster">🐹 햄스터</option>
+                        <option value="guinea-pig">🐹 기니피그</option>
+                        <option value="ferret">🦦 페럿</option>
+                        <option value="bird">🐦 새 (앵무새/카나리아)</option>
+                        <option value="turtle">🐢 거북이</option>
+                        <option value="chinchilla">🐭 친칠라</option>
+                        <option value="hedgehog">🦔 고슴도치</option>
+                        <option value="fish">🐠 물고기</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <label>반려동물 생년월일</label>
+                    <div class="date-inputs">
+                        <select id="pet-birth-year">
+                            <option value="">년도</option>
+                        </select>
+                        <select id="pet-birth-month">
+                            <option value="">월</option>
+                        </select>
+                        <select id="pet-birth-day">
+                            <option value="">일</option>
+                        </select>
+                    </div>
+                </div>
+                <button onclick="calculatePetAge()" class="btn-calculate">계산하기</button>
+                <div id="pet-result" class="result-box"></div>
+            </div>
+        </section>
+
+        <!-- 출산예정일 계산기 -->
+        <section id="pregnancy-calculator" class="calculator-section">
+            <h2>출산예정일 계산기</h2>
+            <div class="calculator-box">
+                <div class="input-group">
+                    <label for="last-period">마지막 생리일</label>
+                    <div class="date-inputs">
+                        <select id="lmp-year">
+                            <option value="">년도</option>
+                        </select>
+                        <select id="lmp-month">
+                            <option value="">월</option>
+                        </select>
+                        <select id="lmp-day">
+                            <option value="">일</option>
+                        </select>
+                    </div>
+                </div>
+                <button onclick="calculateDueDate()" class="btn-calculate">계산하기</button>
+                <div id="pregnancy-result" class="result-box"></div>
+            </div>
+        </section>
+
+        <!-- 주식 수익률 계산기 -->
+        <section id="stock-calculator" class="calculator-section">
+            <h2>주식 수익률 계산기</h2>
+            <div class="calculator-box">
+                <div class="input-group">
+                    <label for="buy-price">매수 가격</label>
+                    <input type="number" id="buy-price" placeholder="매수 가격을 입력하세요" min="0" step="0.01">
+                    <span class="input-suffix">원</span>
+                </div>
+                <div class="input-group">
+                    <label for="sell-price">매도 가격</label>
+                    <input type="number" id="sell-price" placeholder="매도 가격을 입력하세요" min="0" step="0.01">
+                    <span class="input-suffix">원</span>
+                </div>
+                <div class="input-group">
+                    <label for="stock-quantity">수량</label>
+                    <input type="number" id="stock-quantity" placeholder="주식 수량을 입력하세요" min="1">
+                    <span class="input-suffix">주</span>
+                </div>
+                <button onclick="calculateStock()" class="btn-calculate">계산하기</button>
+                <div id="stock-result" class="result-box"></div>
+            </div>
+        </section>
+
+        <!-- 복리 계산기 -->
+        <section id="compound-calculator" class="calculator-section">
+            <h2>복리 계산기</h2>
+            <div class="calculator-box">
+                <div class="input-group">
+                    <label for="principal">원금</label>
+                    <input type="number" id="principal" placeholder="초기 투자금액" min="0">
+                    <span class="input-suffix">원</span>
+                </div>
+                <div class="input-group">
+                    <label for="annual-rate">연 이율</label>
+                    <input type="number" id="annual-rate" placeholder="연 이율 (%)" min="0" max="100" step="0.1">
+                    <span class="input-suffix">%</span>
+                </div>
+                <div class="input-group">
+                    <label for="investment-period">투자 기간</label>
+                    <input type="number" id="investment-period" placeholder="투자 기간 (년)" min="1">
+                    <span class="input-suffix">년</span>
+                </div>
+                <div class="input-group">
+                    <label for="compound-frequency">복리 주기</label>
+                    <select id="compound-frequency">
+                        <option value="1">연 1회</option>
+                        <option value="2">반기별 (년 2회)</option>
+                        <option value="4">분기별 (년 4회)</option>
+                        <option value="12" selected>월별 (년 12회)</option>
+                        <option value="365">일별 (년 365회)</option>
+                    </select>
+                </div>
+                <button onclick="calculateCompound()" class="btn-calculate">계산하기</button>
+                <div id="compound-result" class="result-box"></div>
+            </div>
+        </section>
+
+        <!-- 시급 계산기 -->
+        <section id="hourly-rate-calculator" class="calculator-section">
+            <h2>연봉별 시급 계산기</h2>
+            <div class="calculator-box">
+                <div class="input-group">
+                    <label for="annual-salary">연봉</label>
+                    <input type="number" id="annual-salary" placeholder="연봉을 입력하세요" min="0">
+                    <span class="input-suffix">원</span>
+                </div>
+                <div class="input-group">
+                    <label for="work-days-per-week">주 근무일수</label>
+                    <select id="work-days-per-week">
+                        <option value="5" selected>5일 (주 5일제)</option>
+                        <option value="6">6일 (주 6일제)</option>
+                        <option value="7">7일 (매일)</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <label for="work-hours-per-day">일 근무시간</label>
+                    <select id="work-hours-per-day">
+                        <option value="8" selected>8시간</option>
+                        <option value="9">9시간</option>
+                        <option value="10">10시간</option>
+                        <option value="12">12시간</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <label for="vacation-days">연차 일수</label>
+                    <input type="number" id="vacation-days" placeholder="연차 일수" value="15" min="0">
+                    <span class="input-suffix">일</span>
+                </div>
+                <button onclick="calculateHourlyRate()" class="btn-calculate">계산하기</button>
+                <div id="hourly-rate-result" class="result-box"></div>
+            </div>
+        </section>
+
+        <!-- 이자 계산기 -->
+        <section id="interest-calculator" class="calculator-section">
+            <h2>이자 계산기</h2>
+            <div class="calculator-box">
+                <div class="input-group">
+                    <label for="principal-amount">원금</label>
+                    <input type="number" id="principal-amount" placeholder="원금을 입력하세요" min="0">
+                    <span class="input-suffix">원</span>
+                </div>
+                <div class="input-group">
+                    <label for="interest-rate">연이율</label>
+                    <input type="number" id="interest-rate" placeholder="연이율 %" step="0.1" min="0" max="100">
+                    <span class="input-suffix">%</span>
+                </div>
+                <div class="input-group">
+                    <label for="interest-period">기간</label>
+                    <div class="period-inputs">
+                        <input type="number" id="interest-years" placeholder="년" min="0">
+                        <span>년</span>
+                        <input type="number" id="interest-months" placeholder="개월" min="0" max="11">
+                        <span>개월</span>
+                        <input type="number" id="interest-days" placeholder="일" min="0" max="29">
+                        <span>일</span>
+                    </div>
+                </div>
+                <div class="input-group">
+                    <label for="interest-type">이자 계산 방식</label>
+                    <select id="interest-type">
+                        <option value="simple" selected>단리</option>
+                        <option value="compound">복리</option>
+                    </select>
+                </div>
+                <button onclick="calculateInterest()" class="btn-calculate">계산하기</button>
+                <div id="interest-result" class="result-box"></div>
+            </div>
+        </section>
+
+        <!-- 3.3% 소득세 계산기 -->
+        <section id="tax-calculator" class="calculator-section">
+            <h2>3.3% 소득세 계산기</h2>
+            <div class="calculator-box">
+                <div class="input-group">
+                    <label for="gross-income">총 수입금액</label>
+                    <input type="number" id="gross-income" placeholder="세전 수입을 입력하세요" min="0">
+                    <span class="input-suffix">원</span>
+                </div>
+                <div class="input-group">
+                    <label for="expense-rate">경비율</label>
+                    <select id="expense-rate">
+                        <option value="0">0% (경비 없음)</option>
+                        <option value="3">3% (일반 서비스업)</option>
+                        <option value="5">5% (제조업)</option>
+                        <option value="10">10% (음식업)</option>
+                        <option value="20">20% (기타 서비스업)</option>
+                        <option value="60" selected>60% (전문직)</option>
+                        <option value="80">80% (창작활동)</option>
+                    </select>
+                </div>
+                <button onclick="calculateTax()" class="btn-calculate">계산하기</button>
+                <div id="tax-result" class="result-box"></div>
+            </div>
+        </section>
+
+        <!-- 양도소득세 계산기 -->
+        <section id="capital-gains-tax" class="calculator-section">
+            <h2>양도소득세 계산기</h2>
+            <div class="calculator-box">
+                <div class="input-group">
+                    <label for="acquisition-price">취득가액</label>
+                    <input type="number" id="acquisition-price" placeholder="부동산 취득가격" min="0">
+                    <span class="input-suffix">원</span>
+                </div>
+                <div class="input-group">
+                    <label for="transfer-price">양도가액</label>
+                    <input type="number" id="transfer-price" placeholder="부동산 양도가격" min="0">
+                    <span class="input-suffix">원</span>
+                </div>
+                <div class="input-group">
+                    <label for="holding-period">보유기간</label>
+                    <input type="number" id="holding-period" placeholder="보유기간 (년)" min="0">
+                    <span class="input-suffix">년</span>
+                </div>
+                <div class="input-group">
+                    <label for="property-type">부동산 유형</label>
+                    <select id="property-type">
+                        <option value="general">일반 주택</option>
+                        <option value="luxury">고가 주택 (9억원 초과)</option>
+                        <option value="land">토지</option>
+                        <option value="commercial">상가/오피스</option>
+                    </select>
+                </div>
+                <button onclick="calculateCapitalGainsTax()" class="btn-calculate">계산하기</button>
+                <div id="capital-gains-result" class="result-box"></div>
+            </div>
+        </section>
+
+        <!-- 퇴직금 계산기 -->
+        <section id="severance-calculator" class="calculator-section">
+            <h2>퇴직금 계산기</h2>
+            <div class="calculator-box">
+                <div class="input-group">
+                    <label for="monthly-salary">월 평균임금</label>
+                    <input type="number" id="monthly-salary" placeholder="퇴직 전 3개월 평균급여" min="0">
+                    <span class="input-suffix">원</span>
+                </div>
+                <div class="input-group">
+                    <label for="work-years">근무기간</label>
+                    <div class="work-period-inputs">
+                        <input type="number" id="work-years" placeholder="년" min="0">
+                        <span>년</span>
+                        <input type="number" id="work-months" placeholder="개월" min="0" max="11">
+                        <span>개월</span>
+                        <input type="number" id="work-days" placeholder="일" min="0" max="29">
+                        <span>일</span>
+                    </div>
+                </div>
+                <div class="input-group">
+                    <label for="employment-type">고용형태</label>
+                    <select id="employment-type">
+                        <option value="regular">정규직</option>
+                        <option value="contract">계약직</option>
+                        <option value="temporary">임시직</option>
+                    </select>
+                </div>
+                <button onclick="calculateSeverance()" class="btn-calculate">계산하기</button>
+                <div id="severance-result" class="result-box"></div>
+            </div>
+        </section>
+
+        <!-- 연봉실수령액 계산기 -->
+        <section id="salary-calculator" class="calculator-section">
+            <h2>연봉실수령액 계산기</h2>
+            <div class="calculator-box">
+                <div class="input-group">
+                    <label for="annual-salary">연봉</label>
+                    <input type="number" id="annual-salary" placeholder="세전 연봉을 입력하세요" min="0">
+                    <span class="input-suffix">원</span>
+                </div>
+                <div class="input-group">
+                    <label for="dependents">부양가족 수</label>
+                    <input type="number" id="dependents" placeholder="본인 포함 부양가족 수" min="1" value="1">
+                    <span class="input-suffix">명</span>
+                </div>
+                <div class="input-group">
+                    <label for="child-count">20세 이하 자녀 수</label>
+                    <input type="number" id="child-count" placeholder="20세 이하 자녀 수" min="0" value="0">
+                    <span class="input-suffix">명</span>
+                </div>
+                <button onclick="calculateNetSalary()" class="btn-calculate">계산하기</button>
+                <div id="salary-result" class="result-box"></div>
+            </div>
+        </section>
+
+        <!-- 4대보험 계산기 -->
+        <section id="insurance-calculator" class="calculator-section">
+            <h2>4대보험 계산기</h2>
+            <div class="calculator-box">
+                <div class="input-group">
+                    <label for="insurance-salary">월급 (원)</label>
+                    <input type="number" id="insurance-salary" placeholder="예: 4000000">
+                    <small>세전 월급을 입력하세요.</small>
+                </div>
+                <button onclick="calculateInsurance()" class="btn-calculate">계산하기</button>
+                <div id="insurance-result" class="result-box"></div>
+            </div>
+        </section>
+
+        <!-- 골프 내기 계산기 -->
+        <section id="golf-calculator" class="calculator-section">
+            <h2>골프 내기 계산기</h2>
+            <div class="calculator-box">
+                <div class="input-group">
+                    <label>플레이어별 스코어 입력</label>
+                    <div class="golf-players">
+                        <div class="player-input">
+                            <input type="text" id="player1-name" placeholder="플레이어 1" value="플레이어 1">
+                            <input type="number" id="player1-score" placeholder="스코어" min="60" max="150">
+                        </div>
+                        <div class="player-input">
+                            <input type="text" id="player2-name" placeholder="플레이어 2" value="플레이어 2">
+                            <input type="number" id="player2-score" placeholder="스코어" min="60" max="150">
+                        </div>
+                        <div class="player-input">
+                            <input type="text" id="player3-name" placeholder="플레이어 3" value="플레이어 3">
+                            <input type="number" id="player3-score" placeholder="스코어" min="60" max="150">
+                        </div>
+                        <div class="player-input">
+                            <input type="text" id="player4-name" placeholder="플레이어 4" value="플레이어 4">
+                            <input type="number" id="player4-score" placeholder="스코어" min="60" max="150">
+                        </div>
+                    </div>
+                </div>
+                <div class="input-group">
+                    <label for="bet-amount">타당 금액</label>
+                    <input type="number" id="bet-amount" placeholder="1타당 금액" min="100" value="1000">
+                    <span class="input-suffix">원</span>
+                </div>
+                <button onclick="calculateGolfBet()" class="btn-calculate">계산하기</button>
+                <div id="golf-result" class="result-box"></div>
+            </div>
+        </section>
+
+        <!-- 공휴일 계산기 -->
+        <section id="holiday-calculator" class="calculator-section">
+            <h2>공휴일 계산기</h2>
+            <div class="calculator-box">
+                <div class="input-group">
+                    <label for="holiday-year">계산할 년도</label>
+                    <select id="holiday-year">
+                        <option value="">년도를 선택하세요</option>
+                    </select>
+                </div>
+                <button onclick="calculateHolidays()" class="btn-calculate">계산하기</button>
+                <div id="holiday-result" class="result-box"></div>
+            </div>
+        </section>
+
+        <!-- 디데이 계산기 -->
+        <section id="dday-calculator" class="calculator-section">
+            <h2>디데이 계산기</h2>
+            <div class="calculator-box">
+                <div class="input-group">
+                    <label for="target-date">목표 날짜</label>
+                    <div class="date-inputs">
+                        <select id="dday-year">
+                            <option value="">년도</option>
+                        </select>
+                        <select id="dday-month">
+                            <option value="">월</option>
+                        </select>
+                        <select id="dday-day">
+                            <option value="">일</option>
+                        </select>
+                    </div>
+                </div>
+                <button onclick="calculateDday()" class="btn-calculate">계산하기</button>
+                <div id="dday-result" class="result-box"></div>
+            </div>
+        </section>
+
+        <!-- 군대 디데이 계산기 -->
+        <section id="military-calculator" class="calculator-section">
+            <h2>군대 디데이 계산기</h2>
+            <div class="calculator-box">
+                <div class="input-group">
+                    <label for="military-branch">군별</label>
+                    <select id="military-branch">
+                        <option value="army">육군 (18개월)</option>
+                        <option value="navy">해군 (20개월)</option>
+                        <option value="airforce">공군 (21개월)</option>
+                        <option value="marines">해병대 (18개월)</option>
+                        <option value="police">의무경찰 (21개월)</option>
+                        <option value="public">공익근무 (21개월)</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <label for="enlistment-date">입대일</label>
+                    <div class="date-inputs">
+                        <select id="enlist-year">
+                            <option value="">년도</option>
+                        </select>
+                        <select id="enlist-month">
+                            <option value="">월</option>
+                        </select>
+                        <select id="enlist-day">
+                            <option value="">일</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="input-group">
+                    <label for="leave-days">총 휴가일수 (선택사항)</label>
+                    <input type="number" id="leave-days" placeholder="사용한 휴가일수" min="0" value="0">
+                    <span class="input-suffix">일</span>
+                </div>
+                <button onclick="calculateMilitary()" class="btn-calculate">계산하기</button>
+                <div id="military-result" class="result-box"></div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 만능 생활 계산기. 모든 권리 보유.</p>
+        </div>
+    </footer>
+
+    <!-- 공통 스크립트 -->
+    <script src="assets/js/common.js"></script>
+    <script src="assets/js/menu.js"></script>
+    
+    <!-- 계산기별 모듈 -->
+    <script src="assets/js/basic-calculator.js"></script>
+    <script src="assets/js/age-calculator.js"></script>
+    <script src="assets/js/time-calculator.js"></script>
+    <script src="assets/js/stock-calculator.js"></script>
+    <script src="assets/js/pet-calculator.js"></script>
+    <script src="assets/js/finance-calculator.js"></script>
+    <script src="assets/js/tax-calculator.js"></script>
+    <script src="assets/js/leisure-calculator.js"></script>
+</body>
+</html>
